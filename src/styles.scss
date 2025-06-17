@@ -1,0 +1,62 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    @font-face {
+        font-family: 'Barlow';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/Barlow-Regular.ttf) format('truetype');
+      }
+    @font-face {
+      font-family: 'Barlow';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url(/fonts/Barlow-Medium.ttf) format('truetype');
+    }
+    @font-face {
+        font-family: 'Barlow';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/Barlow-SemiBold.ttf) format('truetype');
+      }
+    @font-face {
+        font-family: 'Barlow';
+        font-style: normal;
+        font-weight: bold;
+        font-display: swap;
+        src: url(/fonts/Barlow-Bold.ttf) format('truetype');
+    }
+    @font-face {
+        font-family: 'Barlow';
+        font-style: normal;
+        font-weight: lighter;
+        font-display: swap;
+        src: url(/fonts/Barlow-Light.ttf) format('truetype');
+    }
+}
+
+@layer base {
+    html {
+        font-family: 'Barlow';
+        font-weight: 500;
+    }
+    body {
+        background: linear-gradient(87.22deg, #E9EFFE 5.03%, #FBFBFF 99.08%);
+    }
+}
+
+.scroll-bar-custom {
+    &::-webkit-scrollbar {
+        height: 7px;
+    }
+    &::-webkit-scrollbar-thumb{
+        background: #FCD600;
+        border-radius: 10px;
+    }
+}

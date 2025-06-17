@@ -1,0 +1,150 @@
+<nav class="bg-white rounded-b-3xl sm:rounded-b-[60px] fixed w-full z-20 top-0 start-0 sm:py-5 sm:relative">
+  <div class="max-w-screen-md lg:max-w-screen-xl flex flex-wrap items-center justify-center mx-auto p-4">
+    <a routerLink="/" class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img src="/img/logo.png" class="h-8 sm:h-16" alt="Logo" />
+    </a>
+  </div>
+</nav>
+<div class="bg-blue-600 text-white pt-16 sm:pt-0 px-10">
+  <form class="form" name="userForm" [formGroup]="userForm">
+    <div class="mx-auto w-full max-w-80 lg:max-w-80 py-8 lg:py-12 text-center">
+      <h1 class="uppercase text-2xl font-semibold lg:mb-6">Registro</h1>
+      <p class="text-left text-white font-medium text-xs mt-3">
+        Bienvenido(a): <br/>
+        Gracias por tu contribución con la generación de información en las Finanzas Sostenibles. Ingresa tus datos para que revisemos tu solicitud. Una vez aprobada podrás adjuntar el archivo para su publicación en el repositorio.
+      </p>
+      <div class="grid gap-3 mt-6">
+        <div class="relative w-full group">
+          <input type="text" placeholder="Nombres..." 
+            name="Name" formControlName="Name"  required minlength="2" maxlength="80" 
+            class="text-gray-900 text-xs rounded-full block w-full p-3 px-5 border-none sm:py-2"
+          >
+          <div *ngIf="userForm.controls['Name'].invalid && userForm.controls['Name'].touched"
+            class="alert">
+            <div *ngIf="userForm.controls['Name'].errors?.['required']">
+                Debes ingresar el Nombre.
+            </div>
+            <div *ngIf="userForm.controls['Name'].errors?.['maxlength']">
+                Debes ingresar máximo 80 caracteres.
+            </div>
+            <div *ngIf="userForm.controls['Name'].errors?.['minlength']">
+                Debes ingresar mínimo 2 caracteres.
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full group">
+          <input type="text" placeholder="Apellidos..." 
+            name="LastName" formControlName="LastName"  required minlength="2" maxlength="120" 
+            class="text-gray-900 text-xs rounded-full block w-full p-3 px-5 border-none sm:py-2"
+          >
+          <div *ngIf="userForm.controls['LastName'].invalid && userForm.controls['LastName'].touched"
+            class="alert">
+            <div *ngIf="userForm.controls['LastName'].errors?.['required']">
+                Debes ingresar los Apellidos.
+            </div>
+            <div *ngIf="userForm.controls['LastName'].errors?.['maxlength']">
+                Debes ingresar máximo 120 caracteres.
+            </div>
+            <div *ngIf="userForm.controls['LastName'].errors?.['minlength']">
+                Debes ingresar mínimo 2 caracteres.
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full group">
+          <input type="text" placeholder="Correo electrónico..." 
+            name="Email" formControlName="Email"  required minlength="2" maxlength="120" 
+            class="text-gray-900 text-xs rounded-full block w-full p-3 px-5 border-none sm:py-2"
+          >
+          <div *ngIf="userForm.controls['Email'].invalid && userForm.controls['Email'].touched"
+            class="alert">
+            <div *ngIf="userForm.controls['Email'].errors?.['required']">
+                Debes ingresar el Correo Electrónico.
+            </div>
+            <div *ngIf="userForm.controls['Email'].errors?.['maxlength']">
+                Debes ingresar máximo 120 caracteres.
+            </div>
+            <div *ngIf="userForm.controls['Email'].errors?.['minlength']">
+                Debes ingresar mínimo 2 caracteres.
+            </div>
+            <div *ngIf="userForm.controls['Email'].errors?.['pattern']">
+              Debes ingresar un Correo Electrónico válido.
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full group">
+          <div class="flex items-center ">
+            <input id="FlagTyC" type="checkbox" value="FlagTyC" 
+              name="FlagTyC" formControlName="FlagTyC"
+              class="w-4 h-4 text-pink-500 bg-gray-100 border-gray-300"
+            >
+            <label for="FlagTyC" class="ms-2 text-xs font-normal uppercase text-white dark:text-gray-300 underline"><a href="/files/tyc.pdf" target="_blank">Acepto los términos y condiciones del servicio</a></label>
+          </div>
+          <div *ngIf="userForm.controls['FlagTyC'].invalid && userForm.controls['FlagTyC'].touched"
+              class="alert mb-4">
+            <div *ngIf="userForm.controls['FlagTyC'].errors?.['required']">
+                Debes aceptar los Términos y Condiciones.
+            </div>
+          </div>
+          <div class="flex items-center mt-4">
+              <input  id="FlagDatosPersonales" type="checkbox" value="FlagDatosPersonales" 
+                name="FlagDatosPersonales" formControlName="FlagDatosPersonales"
+                class="w-4 h-4 text-pink-500 bg-gray-100 border-gray-300"
+              >
+              <label for="FlagDatosPersonales" class="ms-2 text-xs font-normal uppercase text-white dark:text-gray-300 underline"><a href="/files/adp.pdf" target="_blank">Acepto el tratamiento de datos personales</a></label>
+          </div>
+          <div *ngIf="userForm.controls['FlagDatosPersonales'].invalid && userForm.controls['FlagDatosPersonales'].touched"
+              class="alert">
+            <div *ngIf="userForm.controls['FlagDatosPersonales'].errors?.['required']">
+                Debes aceptar el Tratamiento de Datos Personales.
+            </div>
+          </div>
+        </div>
+        <div class="relative w-full group flex gap-4 mt-5">
+        
+          <button   [disabled]="loading" (click)="validarCaptcha()"
+              class="text-blue-950 bg-yellow-300 font-bold rounded-full text-[15px] sm:text-xs px-5 py-3 text-center flex-1 sm:py-4"
+          >
+            <!-- <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span> -->
+            <span *ngIf="loading; else textButton">
+              <svg aria-hidden="true" role="status" class="inline w-4 h-4 text-gray-200 animate-spin" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="#E5E7EB"/>
+                <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="#1C64F2"/>
+              </svg>
+            </span>
+            <ng-template #textButton>
+              Registrarse
+            </ng-template>
+          </button>
+        </div>
+        <div class="relative w-full group">
+          <a href="{{cmsURL}}/login" target="_blank" class="underline text-xs">¿Ya estás registrado? <strong class="font-semibold">Inicia sesión aquí</strong></a>
+        </div>
+        <div class="relative w-full group">
+          <a href="{{recoverUrl}}" target="_blank" class="underline text-xs">¿Olvidaste tú contraseña? <strong class="font-semibold">Haz clic aquí</strong></a>
+        </div>
+      </div>
+    </div>
+  
+  </form>
+  <div id="register-modal" tabindex="-1" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-md max-h-full">
+        <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+            <div class="p-4 md:p-5 text-center">
+              <svg *ngIf="successRegister; else errorRegister" class="mx-auto mb-4 text-green-400 w-20 h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 10L11 14L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <ng-template #errorRegister>
+                <svg class="mx-auto mb-4 text-red-500 w-20 h-20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11.9502 15.45H12.0502V15.55H11.9502V15.45Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 8.44995V12.45" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </ng-template>
+              <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">{{modalRegisterMsg}}</h3>
+            </div>
+        </div>
+    </div>
+  </div>
+  
+</div>

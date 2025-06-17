@@ -1,0 +1,41 @@
+<div class="w-56 space-y-5 hidden lg:block">
+    <div class="text-left">
+      <legend class="uppercase text-blue-900 text-xs font-bold mb-3">Explora</legend>
+      <ul class="divide-y-[1px] text-xs text-blue-900 divide-[#E9EFFE] bg-white rounded-md rounded-ss-[30px] rounded-ee-[30px] overflow-hidden">
+        <li class="py-3 px-6 bg-blue-600 text-white font-bold uppercase"><a>Repositorio</a></li>
+        <li class="py-3 px-6"><a routerLink="/tematica" class="hover:underline cursor-pointer">Temática</a></li>                
+        <li class="py-3 px-6"><a routerLink="/" class="hover:underline cursor-pointer">Todo el contenido</a></li>        
+      </ul>
+    </div>
+    <div class="text-left">
+      <legend class="uppercase text-blue-900 text-xs font-bold mb-3">Descubre</legend>
+      <ul class="divide-y-[1px] text-xs text-blue-900 divide-[#E9EFFE] bg-white rounded-md rounded-ss-[30px] rounded-ee-[30px] overflow-hidden">
+        <li class="py-3 px-6 bg-blue-600 text-white font-bold uppercase"><a>Autor</a></li>
+        <div *ngFor="let item of menuAuthorsList" >
+          <li class="py-3 px-6">
+            <a class="hover:underline cursor-pointer" routerLink="/busqueda/{{DocumentFilterType.AUTHOR}}/{{item.valor}}">{{item.valor}}  ({{item.total}})</a>
+          </li>
+        </div>
+
+        <li class="py-3 px-6 bg-blue-600 text-white font-bold uppercase"><a>Fecha</a></li>
+        <div *ngFor="let item of menuDatesList" >
+          <li class="py-3 px-6">
+            <a class="hover:underline cursor-pointer" routerLink="/busqueda/{{DocumentFilterType.DATE}}/{{item.valor}}">{{item.valor}}  ({{item.total}})</a>
+          </li>
+        </div>
+ 
+        <li class="py-3 px-6 bg-blue-600 text-white font-bold uppercase"><a>Etiqueta</a></li>
+        <div *ngFor="let item of menuTagsList" >
+          <li class="py-3 px-6">
+            <a class="hover:underline cursor-pointer" routerLink="/busqueda/{{DocumentFilterType.LABEL}}/{{item.valor}}">{{item.valor}}  ({{item.total}})</a>
+          </li>
+        </div>
+      </ul>
+    </div>
+    <!-- <div class="text-left">
+      <ul class="divide-y-[1px] text-xs text-blue-900 divide-[#E9EFFE] bg-white rounded-md rounded-ss-[30px] rounded-ee-[30px] overflow-hidden">
+        <li class="py-3 px-6 bg-blue-600 text-white font-bold uppercase"><a>Estadísticas</a></li>
+        <li class="py-3 px-6"><a class="hover:underline cursor-pointer">Ver Estadísticas de uso</a></li>
+      </ul>
+    </div> -->
+  </div>

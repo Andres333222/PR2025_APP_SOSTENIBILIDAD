@@ -1,0 +1,50 @@
+<div class="bg-blue-600 text-white pt-16 sm:pt-0 rounded-b-[50px]">
+  <div class="mx-auto w-full max-w-screen-lg lg:max-w-screen-xl px-10 py-8 text-center">
+    <h1 class="uppercase text-2xl font-semibold mb-4 lg:mb-6 sm:text-4xl">REPOSITORIO DE FINANZAS SOSTENIBLES</h1>
+    <search-filter (getDocuments)="getDocuments()" [filterDocuments]="filterDocuments"  ></search-filter>
+  </div>
+</div>
+<div class="mx-auto w-full max-w-screen-md lg:max-w-screen-xl px-10 py-8 sm:px-10 lg:px-4 lg:pb-14 lg:flex lg:gap-16">
+  <navigation-tags></navigation-tags>
+  <div class="lg:flex-1">
+    <div class="mb-11 flex justify-center sm:justify-between">
+      <div class="hidden sm:flex lg:hidden items-center">
+        <button data-drawer-target="drawer-example" data-drawer-show="drawer-example" aria-controls="drawer-example" type="button" class="inline-flex items-center p-2 mt-2 me-3 bg-white rounded-lg">
+          <span class="sr-only">Open sidebar</span>
+          <img src="/img/icon-menu.png" />
+        </button>
+        <strong class="block text-[15px] font-bold text-blue-900">Menú - Explora</strong>
+      </div>
+      <custom-pagination *ngIf="TOTAL_ITEMS > 0" [totalItems]="TOTAL_ITEMS"
+                          [itemsPerPage]="filterDocuments.limit"
+                          [currentPage]="CURRENT_PAGE"
+                          (pageChange)="onPageChange($event)"
+                          class="flex justify-end">
+
+      </custom-pagination>
+      <span *ngIf="TOTAL_ITEMS == 0">No se encontraron resultados</span>
+    </div>
+    <div class="grid grid-cols-1 gap-11 sm:gap-5 lg:gap-20 mb-5">
+      <div *ngFor="let item of documentsList"  class="flex flex-col items-center gap-10 sm:flex-row">
+        <div class="w-[149px] h-[204px] bg-white ">
+          <img src="{{item.bookCoverURL}}" alt="" routerLink="/detalle/{{item.id}}" role="button">
+        </div>
+        <div class="text-blue-900 space-y-3 sm:flex-1">
+          <h5 class="text-lg font-semibold leading-5">
+            <a routerLink="/detalle/{{item.id}}" class="hover:underline">{{item.document}}</a>
+          </h5>
+          <span class="block text-xs text-blue-600 leading-4">{{item.theme}}</span>
+          <p class="text-xs leading-5">
+            {{item.resume}}
+          </p>
+        </div>
+      </div>
+    </div>
+    <custom-pagination [totalItems]="TOTAL_ITEMS"
+                      [itemsPerPage]="filterDocuments.limit"
+                      [currentPage]="CURRENT_PAGE"
+                      (pageChange)="onPageChange($event)"
+                      class="flex justify-end">
+    </custom-pagination>
+  </div>
+</div>

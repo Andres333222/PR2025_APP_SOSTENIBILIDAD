@@ -1,0 +1,87 @@
+<div class="bg-blue-600 text-white pt-16 sm:pt-0 rounded-b-[50px]">
+  <div class="mx-auto w-full max-w-screen-lg lg:max-w-screen-xl px-10 py-8 text-center">
+    <h1 class="uppercase text-2xl font-semibold mb-4 lg:mb-6 sm:text-4xl">REPOSITORIO DE FINANZAS SOSTENIBLES</h1>
+    <search-filter (getDocuments)="getDocuments()" [filterDocuments]="filterDocuments" ></search-filter>
+  </div>
+</div>
+<div class="mx-auto w-full max-w-screen-md lg:max-w-screen-xl px-10 py-8 sm:px-10 sm:py-12 lg:px-4 lg:pb-14 lg:flex lg:gap-16">
+  <navigation-tags></navigation-tags>
+  <div class="lg:flex-1 lg:pt-10">
+    <div class="mb-11 flex flex-col items-center gap-7 justify-center sm:justify-between sm:flex-row lg:hidden" [ngClass]="{'lg:!flex': isVideo}">
+      <div [ngClass]="{'lg:!hidden': isVideo}" class="flex items-center">
+        <button data-drawer-target="drawer-example" data-drawer-show="drawer-example" aria-controls="drawer-example" type="button" class="inline-flex items-center p-2 me-3 bg-white rounded-lg">
+          <span class="sr-only">Open sidebar</span>
+          <img src="/img/icon-menu.png" />
+        </button>
+        <strong class="block text-[15px] font-bold text-blue-900">Menú - Explora</strong>
+      </div>
+      <button *ngIf="!isVideo" type="button" (click)="downloadDocumentFile(objDocumento.id)"
+          class="text-blue-950 bg-yellow-300 font-bold rounded-full text-[15px] sm:text-xs w-full max-w-[147px] lg:max-w-[165px] px-5 py-1.5 text-center">
+        Descargar
+      </button>
+      <span *ngIf="isVideo" class="text-[12px] text-blue-900 block sm:text-right">Fecha de publicación del documento: {{objDocumento.publicationDateDetail}}</span>
+    </div>
+    <div class="grid grid-cols-1 gap-11 sm:gap-5 lg:gap-20 mb-5" [ngClass]="{'max-w-[838px]': isVideo}">
+      <div class="flex flex-col gap-10 sm:flex-row" [ngClass]="{'sm:flex-col': isVideo}">
+        <!-- VIDEO -->
+        <div *ngIf="isVideo" class="w-full  ">
+
+          <youtube-player *ngIf="isYoutubeVideo" videoId="{{youtubeVideoId}}" placeholderImageQuality="high" loadApi="{{youtubeApiLoaded}}"/>
+          <video muted autoplay  *ngIf="!isYoutubeVideo" id="video1"  width="628px" height="353px" class="img" controls >
+            <source src="{{objDocumento.documentURL}}" type='video/mp4' />
+          </video>
+        </div>
+        <!-- IMAGEN -->
+        <div *ngIf="!isVideo" class="w-full h-72 sm:w-[274px] sm:h-72 bg-white lg:w-[340px] lg:h-[345px]">
+          <img src="{{objDocumento.bookCoverURL}}" class="w-full h-full object-contain" alt="">
+        </div>
+        <div class="text-blue-900 space-y-3 sm:flex-1 lg:space-y-5">
+          <span *ngIf="!isVideo"  class="text-[12px] text-blue-900 block sm:text-right">Fecha de publicación del documento: {{objDocumento.publicationDateDetail}}</span>
+          <h5 class="text-lg font-semibold leading-5">{{objDocumento.name}}</h5>
+          
+          <button *ngIf="!isVideo" type="button"  (click)="downloadDocumentFile(objDocumento.id)"
+              class="text-blue-950 bg-yellow-300 font-bold rounded-full text-[15px] sm:text-xs w-full max-w-[147px] lg:max-w-[165px] px-5 py-1.5 text-center hidden lg:block">
+            Descargar
+          </button>
+          <p class="text-xs leading-5">
+            {{objDocumento.resume}}
+          </p>
+        </div>
+      </div>
+    </div>
+    <ul class="text-blue-600 text-xs space-y-3 lg:space-y-5">
+      <li>
+        <label class="text-blue-800 font-semibold">Autor(es)</label>
+        <p>{{objDocumento.authors}}</p>
+      </li>
+      <li *ngIf="objDocumento.link">
+        <label class="text-blue-800 font-semibold">Link / URL</label>
+        <p>
+          <a href="{{objDocumento.link}}" target="_blank">{{objDocumento.link}}</a>
+        </p>
+      </li>
+      <li>
+        <label class="text-blue-800 font-semibold">Temática</label>
+        <p>{{objDocumento.themeName}}</p>
+      </li>
+      <li>
+        <label class="text-blue-800 font-semibold">Editorial</label>
+        <p>{{objDocumento.editorialName}}</p>
+      </li>
+      <li>
+        <label class="text-blue-800 font-semibold">Licencia</label>
+        <p>{{objDocumento.license}}</p>
+      </li>
+      
+      <li>
+        <label class="text-blue-800 font-semibold">Etiquetas</label>
+        <p>{{objDocumento.tags}}</p>
+      </li>
+      <li *ngIf="objDocumento.contact">
+        <label class="text-blue-800 font-semibold">Contacto</label>
+        <p>{{objDocumento.contact}}</p>
+      </li>
+    </ul>
+  </div>
+</div>
+  

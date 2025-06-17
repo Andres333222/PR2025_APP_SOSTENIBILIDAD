@@ -1,0 +1,115 @@
+
+
+<nav class="bg-white rounded-b-3xl sm:bg-blue-600 sm:rounded-none fixed w-full z-20 top-0 start-0">
+  <div class="max-w-screen-md lg:max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <a routerLink="/" class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img src="/img/logo.png" class="h-8 sm:hidden" alt="Logo" />
+      <img src="/img/logo-blanco.png" class="h-[50px] hidden sm:block" alt="Logo" />
+    </a>
+    <button (click)="openDrawer()" data-drawer-target="drawer-example" data-drawer-show="drawer-example" aria-controls="drawer-example" type="button" class="inline-flex items-center p-2 mt-2 ms-3 text-sm rounded-lg sm:hidden">
+      <span class="sr-only">Open sidebar</span>
+      <img src="/img/icon-menu.png" />
+    </button>
+    <div class="sm:items-center hidden sm:flex">
+       <!-- <a href="https://www.asbanc.com.pe/" target="_blank" class="bg-pink-500 text-white text-xs font-semibold rounded-full px-7 py-2 text-center me-3 mt-3 flex justify-center items-center sm:min-h-[40px]">
+        Contacto
+      </a>-->
+      <button type="button" routerLink="/registro" class="bg-pink-500 text-white text-xs font-medium rounded-full px-7 py-2 text-center mt-3 justify-center items-center flex">
+        Sube tu archivo aquí
+        <svg class="w-6 h-6 ms-8" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0.000522021 14.46C0.00421594 6.46083 6.46119 0.00369602 14.4615 1.58074e-06C22.5009 -0.00369286 29.0022 6.46896 29 14.4741C28.9978 22.5124 22.4921 29.0353 14.4652 28.9999C6.22699 28.9637 -0.0659685 22.2708 0.000522021 14.46ZM23.1481 24.4683C26.3212 22.0218 28.7074 16.8614 27.4057 11.4225C25.9614 5.38871 20.4959 1.13937 14.2709 1.21547C8.27638 1.28862 2.9165 5.60077 1.55197 11.5326C0.288648 17.0218 2.78057 22.1282 5.83248 24.4675C5.85834 24.4261 5.89528 24.3899 5.90784 24.3456C6.4309 22.505 7.6654 21.2548 9.31437 20.4199C12.6441 18.733 16.0403 18.7138 19.4076 20.2825C21.1608 21.0989 22.4994 22.3743 23.0631 24.3116C23.0794 24.3663 23.1185 24.4151 23.1481 24.4683Z" fill="white"/>
+          <path d="M14.5301 8.00001C17.5674 7.99344 20 10.228 20 13.0262C20 15.7285 17.5538 17.9441 14.62 17.9989C11.7543 18.053 9.06268 16.0334 9.00093 13.0181C8.94479 10.2558 11.4447 8.00659 14.5293 8.00001H14.5301Z" fill="white"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="drawer-example" class="fixed top-0 left-0 z-40 h-screen ps-10 py-4 overflow-y-auto transition-transform -translate-x-full bg-white w-96 " tabindex="-1" aria-labelledby="drawer-label">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto pb-4 pe-8">
+    <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img src="/img/logo.png" class="h-8" alt="Logo" />
+    </a>
+    <button type="button" data-drawer-hide="drawer-example" aria-controls="drawer-example" class="text-blue-800 rounded-lg text-sm w-8 h-8 flex items-center justify-center" >
+      <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+      </svg>
+      <span class="sr-only">Close menu</span>
+    </button>
+  </div>
+  <div class="pe-9 border-t-[1px] border-blue-950 py-4">
+    <legend class="uppercase text-blue-950 text-xs font-bold mb-4 ps-8">Explora</legend>
+    <button 
+      type="button" 
+      routerLink="/tematica" 
+      routerLinkActive="!bg-blue-600 !text-white" 
+      class="bg-white text-blue-950 font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full"
+    >
+      Temáticas
+    </button>
+    <button 
+      type="button" 
+      routerLink="/"
+      [routerLinkActiveOptions]="{exact: true}"
+      routerLinkActive="!bg-blue-600 !text-white"
+      class="bg-white text-blue-950 font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full"
+    >
+      Todo el contenido
+    </button>    
+  </div>
+  <div class="pe-9 border-t-[1px] border-blue-950 py-4">
+    <legend class="uppercase text-blue-950 text-xs font-bold mb-4 ps-8">Por autor</legend>
+    <!-- <button type="button" class="bg-blue-600 text-white font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full">Autor</button> -->
+    
+    <div *ngFor="let item of menuAuthorsList" >
+      <button 
+        type="button" 
+        routerLink="/busqueda/{{DocumentFilterType.AUTHOR}}/{{item.valor}}"
+        routerLinkActive="!bg-blue-600 !text-white" 
+        class="bg-white text-blue-950 font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full"
+      >
+        {{item.valor}} ({{item.total}})
+      </button>
+    </div>
+  </div>
+  <div class="pe-9 border-t-[1px] border-blue-950 py-4">
+    <legend class="uppercase text-blue-950 text-xs font-bold mb-4 ps-8">Fecha</legend>
+    <div *ngFor="let item of menuDatesList" >
+      <button 
+        type="button" 
+        routerLink="/busqueda/{{DocumentFilterType.DATE}}/{{item.valor}}"
+        routerLinkActive="!bg-blue-600 !text-white" 
+        class="bg-white text-blue-950 font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full"
+      >
+        {{item.valor}} ({{item.total}})
+      </button>
+    </div>
+  </div>
+  <div class="pe-9 border-t-[1px] border-blue-950 py-4">
+    <legend class="uppercase text-blue-950 text-xs font-bold mb-4 ps-8">Etiqueta</legend>
+    <div *ngFor="let item of menuTagsList" >
+      <button 
+        type="button" 
+        routerLink="/busqueda/{{DocumentFilterType.LABEL}}/{{item.valor}}"
+        routerLinkActive="!bg-blue-600 !text-white" 
+        class="bg-white text-blue-950 font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full"
+      >
+        {{item.valor}} ({{item.total}})
+      </button>
+    </div>
+  </div>
+  <div class="pe-9 border-t-[1px] border-blue-950 py-4">
+    <!-- <legend class="uppercase text-blue-950 text-xs font-bold mb-4 ps-8">Estadísticas</legend>
+    <button type="button" class="bg-white text-blue-950 font-semibold rounded-full text-lg px-7 py-2 text-left me-2 w-full">Ver Estadísticas de Uso</button> -->
+    
+    <!-- <a href="https://www.asbanc.com.pe/" target="_blank" class="bg-pink-500 text-white font-semibold rounded-full text-lg px-7 py-2 text-center me-2 w-full mt-3 flex justify-center items-center">Contacto</a>-->
+    <button type="button" routerLink="/registro" class="bg-pink-500 text-white font-semibold rounded-full text-lg px-7 py-2 text-center me-2 w-full mt-3 flex justify-center items-center">
+      <svg class="w-5 h-5 me-2" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.000522021 14.46C0.00421594 6.46083 6.46119 0.00369602 14.4615 1.58074e-06C22.5009 -0.00369286 29.0022 6.46896 29 14.4741C28.9978 22.5124 22.4921 29.0353 14.4652 28.9999C6.22699 28.9637 -0.0659685 22.2708 0.000522021 14.46ZM23.1481 24.4683C26.3212 22.0218 28.7074 16.8614 27.4057 11.4225C25.9614 5.38871 20.4959 1.13937 14.2709 1.21547C8.27638 1.28862 2.9165 5.60077 1.55197 11.5326C0.288648 17.0218 2.78057 22.1282 5.83248 24.4675C5.85834 24.4261 5.89528 24.3899 5.90784 24.3456C6.4309 22.505 7.6654 21.2548 9.31437 20.4199C12.6441 18.733 16.0403 18.7138 19.4076 20.2825C21.1608 21.0989 22.4994 22.3743 23.0631 24.3116C23.0794 24.3663 23.1185 24.4151 23.1481 24.4683Z" fill="white"/>
+        <path d="M14.5301 8.00001C17.5674 7.99344 20 10.228 20 13.0262C20 15.7285 17.5538 17.9441 14.62 17.9989C11.7543 18.053 9.06268 16.0334 9.00093 13.0181C8.94479 10.2558 11.4447 8.00659 14.5293 8.00001H14.5301Z" fill="white"/>
+      </svg>
+      Registro
+    </button>
+  </div>
+</div>
+  

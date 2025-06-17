@@ -1,0 +1,11 @@
+
+<div class="min-h-screen flex flex-col">
+  <!-- *ngIf="_router.url != '/' && _router.url != '/registro'" -->
+  <app-header></app-header>
+  <main class="main font-barlow flex-1" [ngClass]="{'bg-blue-600': _router.url === '/registro'}">
+    <div class="content">
+      <router-outlet />
+    </div>
+  </main>
+  <app-footer></app-footer>
+</div>

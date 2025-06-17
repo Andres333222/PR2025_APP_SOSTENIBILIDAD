@@ -1,0 +1,38 @@
+<nav aria-label="Page navigation example">
+  <ul *ngIf="totalItems > 0"  class="inline-flex items-center gap-2 h-8 text-sm justify-center">
+    <li>
+      <button type="button" (click)="prevPage()" [disabled]="currentPage === 0" class="bg-white text-blue-700 rounded-full text-xs p-2.5 text-center inline-flex items-center">
+        <svg class="w-3 h-3" viewBox="0 0 11 14" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="3.65856" height="9.75615" rx="1" transform="matrix(0.655067 -0.755571 -0.755571 -0.655067 8.30249 13.699)"/>
+          <rect x="8.30249" y="0.0688477" width="3.65856" height="9.75615" rx="1" transform="rotate(49.0753 8.30249 0.0688477)"/>
+        </svg>
+        <span class="sr-only">Icon description</span>
+      </button>
+    </li>
+    <li *ngFor="let item of [].constructor(totalPages); let i = index" >
+      <button type="button"   (click)="changePage(i)"  [ngClass]="i === currentPage ? 'bg-pink-500 text-white' : 'bg-white text-blue-700'" 
+        class="w-8 h-8  rounded-full text-xs p-2.5 text-center inline-flex items-center justify-center">{{i+1}}</button>
+    </li>
+    
+    <li *ngIf="totalPages > PAGES_MAX_BUTTONS">
+      <button type="button" class="bg-white text-blue-700 rounded-full text-xs p-2.5 text-center inline-flex items-center">
+        <svg class="w-3 h-3" viewBox="0 0 22 6" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="2.66667" cy="3.00016" r="2.66667"/>
+          <circle cx="10.6667" cy="3.00016" r="2.66667"/>
+          <circle cx="18.6667" cy="3.00016" r="2.66667"/>
+        </svg>
+      </button>
+    </li>
+    <li>
+      <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages - 1" class="bg-white text-blue-700 rounded-full text-xs p-2.5 text-center inline-flex items-center">
+        <span class="sr-only">Next</span>
+        <svg class="w-3 h-3" viewBox="0 0 10 14" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="3.65856" height="9.75615" rx="1" transform="matrix(-0.655067 0.755571 0.755571 0.655067 2.39661 0.300781)" />
+          <rect x="2.39661" y="13.9312" width="3.65856" height="9.75615" rx="1" transform="rotate(-130.925 2.39661 13.9312)"/>
+        </svg>
+      </button>
+    </li>
+  </ul>
+
+  
+</nav>

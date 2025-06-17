@@ -1,0 +1,53 @@
+<div class="bg-blue-600 text-white pt-16 sm:pt-0 rounded-b-[50px]">
+  <div class="mx-auto w-full max-w-screen-lg lg:max-w-screen-xl px-10 py-8 text-center">
+    <h1 class="uppercase text-2xl font-semibold mb-4 lg:mb-6 sm:text-4xl">REPOSITORIO DE FINANZAS SOSTENIBLES</h1>
+    <search-filter (getDocuments)="getDocuments()" [filterDocuments]="filterDocuments"  ></search-filter>
+  </div>
+</div>
+<div class="mx-auto w-full max-w-screen-md lg:max-w-screen-xl px-10 py-8 sm:px-10 lg:px-4 lg:pb-14 lg:flex lg:gap-16">
+  <navigation-tags></navigation-tags>
+  <div class="lg:flex-1">
+    <div class="flex justify-center sm:justify-between mb-6 sm:mb-8 gap-14">
+      <div class="hidden sm:flex lg:hidden items-center">
+        <button data-drawer-target="drawer-example" data-drawer-show="drawer-example" aria-controls="drawer-example" type="button" class="inline-flex items-center p-2 mt-2 me-3 bg-white rounded-lg">
+          <span class="sr-only">Open sidebar</span>
+          <img src="/img/icon-menu.png" />
+        </button>
+        <strong class="block text-[15px] font-bold text-blue-900">Menú - Explora</strong>
+      </div>
+      <div class="flex items-center justify-between flex-1 text-blue-900 border-b border-blue-900 -me-[13.4%] sm:-me-[8.4%] lg:me-0">
+        <h6 class="uppercase font-semibold text-xl">Temáticas del repositorio</h6>
+        <span class="hidden lg:block text-xs">Fecha: 2024 - 07</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 gap-5 mb-5 -mx-6 sm:mx-0">
+      <!-- INICIO CARD -->
+      <div *ngFor="let theme of themesList" class="bg-white p-7 pb-3 rounded-[30px] relative sm:pb-7">
+        <span class="text-blue-900 text-xs flex items-center absolute right-7 top-3 font-semibold sm:text-lg">
+          <img class="mr-1 w-3 h-3 sm:w-[14px] sm:h-[14px] object-contain" src="{{theme.coverUrl}}" /> {{theme.documentsTotal}}
+        </span>
+        <div class="text-blue-900 sm:flex-1 mb-5 sm:mb-7">
+          <h5 class="text-lg font-semibold leading-5">{{theme.name}}</h5>
+        </div>
+        <div  class="flex gap-4 overflow-x-auto scroll-bar-custom pb-3 sm:gap-9 lg:gap-20 sm:flex-wrap">
+          <a *ngFor="let document of theme.documents"  class="text-center cursor-pointer text-blue-900 sm:w-[131px] lg:w-[154px]">
+            <div class="w-[131px] h-[180px] lg:w-[154px] lg:h-[200px] bg-blue-700">
+              <img class="mr-1 mb-2" src="{{document.coverUrl}}" />
+            </div>
+            
+            <span class="hover:underline text-xs font-semibold block mt-2">
+              <a routerLink="/detalle/{{document.id}}" class="hover:underline">{{document.name}}</a>
+            </span>
+          </a>
+        </div>
+        <div class="text-end" *ngIf="theme.documentsTotal >= THEMES_DOCUMENTS_LIST_PAGE_SIZE">
+          <button (click)="seeAllDocuments(theme.id)" class="text-blue-950 bg-yellow-300 font-bold rounded-full text-xs px-4 py-1 text-center ml-auto">
+            Ver todos
+          </button>
+        </div>
+      </div>
+      <!-- FIN CARD -->
+    </div>
+  </div>
+</div>
+  

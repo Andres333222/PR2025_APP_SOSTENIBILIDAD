@@ -1,0 +1,20 @@
+$font_path: '../../static/fonts/';
+@font-face {
+    font-family: "Barlow";
+    src: url($font_path+"Barlow-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Barlow-light";
+    src: url($font_path+'Barlow-Light.ttf') format("truetype");
+}
+
+@font-face {
+    font-family: "Barlow-bold";
+    src: url($font_path+'Barlow-Bold.ttf') format("truetype");
+}
+
+// @font-face {
+//     font-family: "Roboto-flex";
+//     src: url($font_path+'RobotoFlex.ttf') format("truetype");
+// }

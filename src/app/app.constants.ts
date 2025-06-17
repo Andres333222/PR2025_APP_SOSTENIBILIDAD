@@ -1,0 +1,2 @@
+
+export const DOCUMENTS_LIST_PAGE_SIZE = 10; 
